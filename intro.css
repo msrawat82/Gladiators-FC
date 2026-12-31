@@ -1,0 +1,55 @@
+/* Cinematic landing intro (three.js). Visuals are rendered in intro.js; this file is the frame around it. */
+.intro{display:none;position:fixed;inset:0;z-index:200;background:#02050f;overflow:hidden;will-change:opacity}
+.intro-on .intro{display:block}
+.intro-on,.intro-on body{overflow:hidden}
+.intro-stage{position:absolute;inset:0;transform-origin:50% 47%}
+.intro-stage canvas{display:block;width:100%;height:100%}
+
+/* letterbox bars on wide screens */
+@media (min-aspect-ratio:13/10){
+  .intro::before,.intro::after{content:"";position:absolute;left:0;right:0;height:7.5vh;background:#000;z-index:2}
+  .intro::before{top:0}.intro::after{bottom:0}
+}
+
+/* loader */
+.intro-loader{position:absolute;inset:0;display:none;place-items:center;align-content:center;gap:22px;z-index:4;background:#02050f}
+.intro.loading .intro-loader{display:grid}
+.intro-loader img{height:92px;width:auto;background:#fff;border-radius:20px;padding:10px;animation:ldPulse 1.6s ease-in-out infinite}
+.intro-loader i{width:140px;height:2px;background:rgba(255,255,255,.15);position:relative;overflow:hidden}
+.intro-loader i::after{content:"";position:absolute;inset:0;width:40%;background:#35b8e8;animation:ldBar 1.1s ease-in-out infinite}
+@keyframes ldPulse{50%{transform:scale(1.06);box-shadow:0 0 50px rgba(53,184,232,.45)}}
+@keyframes ldBar{from{transform:translateX(-100%)}to{transform:translateX(350%)}}
+
+/* title card + tagline */
+.intro-title,.intro-cap{position:absolute;left:0;right:0;text-align:center;z-index:3;pointer-events:none;opacity:0;font-family:'Barlow Condensed',Impact,sans-serif;text-transform:uppercase}
+.intro-title{top:calc(7.5vh + 5vh)}
+.intro-title b{display:block;font-weight:800;font-size:clamp(24px,3.6vw,50px);letter-spacing:.5em;margin-right:-.5em;color:#061231;text-shadow:0 0 22px rgba(255,255,255,.65),0 0 3px rgba(255,255,255,.5)}
+.intro-title span{display:block;margin-top:12px;font:700 clamp(11px,1.1vw,14px) Inter,sans-serif;letter-spacing:.42em;margin-right:-.42em;font-weight:700;color:#0a1c4d;text-shadow:0 0 16px rgba(255,255,255,.7),0 0 3px rgba(255,255,255,.55)}
+.intro-title::after{content:"";display:block;width:0;height:1px;margin:16px auto 0;background:linear-gradient(90deg,transparent,#061231,transparent)}
+.intro-cap{bottom:calc(7.5vh + 6vh);font-weight:700;font-size:clamp(18px,2.4vw,32px);font-weight:800;letter-spacing:.55em;margin-right:-.55em;color:#ffd23f;text-shadow:0 2px 3px rgba(2,8,30,.9),0 0 26px rgba(2,8,30,.9)}
+.intro.go .intro-title{animation:titleIn 3.1s .5s cubic-bezier(.2,.6,.2,1) forwards}
+.intro.go .intro-title::after{animation:lineIn 1.6s .9s cubic-bezier(.2,.6,.2,1) forwards}
+.intro.go .intro-cap{animation:capIn 2.2s 1.05s cubic-bezier(.2,.6,.2,1) forwards}
+@keyframes titleIn{0%{opacity:0;letter-spacing:.9em;transform:translateY(8px)}16%{opacity:1}86%{opacity:1}100%{opacity:0;letter-spacing:.6em}}
+@keyframes lineIn{to{width:min(320px,40vw)}}
+@keyframes capIn{0%{opacity:0;letter-spacing:1em}20%{opacity:1}88%{opacity:1}100%{opacity:0;letter-spacing:.7em}}
+@media (max-aspect-ratio:13/10){.intro-title{top:11vh}.intro-cap{bottom:12vh;letter-spacing:.35em}.intro-title b{letter-spacing:.35em;margin-right:-.35em}}
+
+.intro-skip{position:absolute;right:20px;top:calc(7.5vh + 14px);z-index:5;background:rgba(2,8,30,.6);color:#fff;border:1px solid rgba(255,255,255,.5);
+  font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:16px;letter-spacing:.14em;text-transform:uppercase;padding:8px 16px;cursor:pointer;backdrop-filter:blur(6px);transition:.2s}
+.intro-skip:hover{background:#fff;color:#08122b}
+.intro-skip:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:3px}
+@media (max-aspect-ratio:13/10){.intro-skip{top:18px}}
+
+/* hero content animates in once the intro is over */
+.intro-on .hero .wrap>*{opacity:0}
+.intro-on .hero .bg,.intro-on .hero .crest-float,.intro-on .ticker .track,.intro-on .dot{animation-play-state:paused}   /* nothing behind the intro overlay should animate (saves a full-screen compositing layer) */
+.intro-done .hero .wrap>*{animation:heroIn .9s cubic-bezier(.2,.7,.2,1) both}
+.intro-done .hero .wrap>*:nth-child(2){animation-delay:.12s}
+.intro-done .hero .wrap>*:nth-child(3){animation-delay:.24s}
+.intro-done .hero .wrap>*:nth-child(4){animation-delay:.36s}
+.intro-done .hero .crest-float{animation:heroIn .9s .3s cubic-bezier(.2,.7,.2,1) both,float 6s 1.2s ease-in-out infinite}
+@keyframes heroIn{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
+.replay{display:inline-flex!important;align-items:center;gap:8px;cursor:pointer;background:none;border:0;color:inherit;font:inherit;padding:10px 0}
+.replay:hover{color:#fff}
+.intro-unsupported .replay{display:none!important}

@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# exact copy of the publishable files, refreshed from the project root
+/upload/
+
+# settings for this Mac only
+/.claude/
+
+# Python and Node leftovers
+__pycache__/
+node_modules/
